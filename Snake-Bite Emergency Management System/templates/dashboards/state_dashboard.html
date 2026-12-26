@@ -1,0 +1,47 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>State Monitoring - ViperShield</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=2">
+</head>
+<body>
+    <div class="dashboard-wrapper">
+        <div class="header-flex">
+            <div>
+                <h2>State Administration Panel</h2>
+                <span class="badge-role">State Level</span>
+            </div>
+            <a href="/logout/" class="logout-link">Logout &rarr;</a>
+        </div>
+
+        <h3>Statewide Emergency Case Overview</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Patient Name</th>
+                    <th>Sub-Branch Unit</th>
+                    <th>Venom Status</th>
+                    <th>Recovery Status</th>
+                    <th>Timestamp</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for em in emergencies %}
+                <tr>
+                    <td><strong>{{ em.patient_name }}</strong></td>
+                    <td>{{ em.nearest_sub_branch.name }}</td>
+                    <td>{{ em.venomous_status }}</td>
+                    <td><span class="status-badge status-success">{{ em.recovery_status }}</span></td>
+                    <td>{{ em.created_at }}</td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="5" style="text-align: center;">No state emergencies recorded.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

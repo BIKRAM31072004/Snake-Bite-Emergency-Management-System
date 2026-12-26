@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ViperShield - National Snake Bite Emergency & Rescue Network</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    
+    <style>
+        :root {
+            --gov-primary: #1e3a8a;
+            --gov-secondary: #0f172a;
+            --gov-accent: #dc2626;
+            --bg-light: #f8fafc;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-light);
+            color: var(--gov-secondary);
+        }
+
+        /* Top Government Navbar */
+        .portal-navbar {
+            background: #ffffff;
+            border-bottom: 3px solid var(--gov-primary);
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .brand-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .brand-logo {
+            width: 50px;
+            height: 50px;
+            background: var(--gov-primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .brand-title h2 {
+            margin: 0;
+            color: var(--gov-secondary);
+            font-size: 1.25rem;
+        }
+
+        .brand-title span {
+            font-size: 0.8rem;
+            color: #64748b;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--gov-secondary);
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--gov-accent);
+        }
+
+        /* Dropdown Login Menu */
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .login-btn-main {
+            background-color: var(--gov-primary);
+            color: white;
+            padding: 10px 24px;
+            border-radius: 20px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            font-size: 0.95rem;
+            transition: background 0.2s;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .login-btn-main:hover {
+            background-color: #1e40af;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            right: 0;
+            background-color: #ffffff;
+            min-width: 230px;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.15);
+            border-radius: 8px;
+            overflow: hidden;
+            z-index: 1;
+            border: 1px solid #e2e8f0;
+        }
+
+        .dropdown-content a {
+            color: var(--gov-secondary);
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            font-size: 0.9rem;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .dropdown-content a:hover {
+            background-color: #f8fafc;
+            color: var(--gov-accent);
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        /* Hero Banner */
+        .hero-section {
+            background: linear-gradient(rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.85)), #0f172a;
+            color: white;
+            padding: 100px 40px;
+            text-align: center;
+        }
+
+        .hero-section h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+
+        .hero-section p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 30px auto;
+            color: #cbd5e1;
+            line-height: 1.6;
+        }
+
+        /* Ticker Notification Bar */
+        .ticker-bar {
+            background: var(--gov-accent);
+            color: white;
+            padding: 10px 20px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Government Navbar -->
+    <div class="portal-navbar">
+        <div class="brand-section">
+            <div class="brand-logo">🐍</div>
+            <div class="brand-title">
+                <h2>ViperShield Portal</h2>
+                <span>Government Snake Bite Emergency & Rescue Network</span>
+            </div>
+        </div>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/register/">Register Account</a>
+            <a href="/dashboard/user/">Emergency Portal</a>
+
+            <!-- Dropdown Login Menu for 5 Role Levels -->
+            <div class="dropdown">
+                <button class="login-btn-main">Login ▼</button>
+                <div class="dropdown-content">
+                    <a href="/login/user/">👤 User Login[cite: 3]</a>
+                    <a href="/login/subbranch/">🏥 Sub-Branch Login[cite: 3]</a>
+                    <a href="/login/district/">🏙️ District Login[cite: 3]</a>
+                    <a href="/login/state/">🏛️ State Login[cite: 3]</a>
+                    <a href="/login/department/">🌐 Department Login[cite: 3]</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Emergency Ticker Bar -->
+    <div class="ticker-bar">
+        <span>🚨 EMERGENCY ALERT:</span>
+        <marquee scrollamount="5">Golden-hour tracking is active. Snap and upload bite photos for instant sub-branch rescue and antivenom dispatch.</marquee>
+    </div>
+
+    <!-- Hero Banner -->
+    <div class="hero-section">
+        <h1>Empowering Rapid Rescue, Enabling Survival</h1>
+        <p>
+            An integrated state-of-the-art emergency platform bridging bite victims, sub-branch medical officers, district monitoring cells, and state/department authorities with live photo capture and venom status tracking.
+        </p>
+        <div style="margin-top: 30px; display: flex; gap: 15px; justify-content: center;">
+            <a href="/dashboard/user/" class="login-btn-main" style="padding: 14px 30px; background: var(--gov-accent); text-decoration: none;">
+                📸 Report Emergency & Upload Bite Photo
+            </a>
+            <a href="/register/" class="login-btn-main" style="padding: 14px 30px; background: #475569; text-decoration: none;">
+                📝 Register New Account
+            </a>
+        </div>
+    </div>
+
+</body>
+</html>

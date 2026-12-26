@@ -1,0 +1,53 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>District Monitoring - ViperShield</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=2">
+</head>
+<body>
+    <div class="dashboard-wrapper">
+        <div class="header-flex">
+            <div>
+                <h2>District Command Monitoring</h2>
+                <span class="badge-role">District Level</span>
+            </div>
+            <a href="/logout/" class="logout-link">Logout &rarr;</a>
+        </div>
+
+        <h3>Active Sub-Branches in District</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Sub-Branch Name</th>
+                    <th>District / State</th>
+                    <th>Antivenom Status</th>
+                    <th>Assigned Doctor</th>
+                    <th>Rescue Lead</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for sb in sub_branches %}
+                <tr>
+                    <td><strong>{{ sb.name }}</strong></td>
+                    <td>{{ sb.district }}, {{ sb.state }}</td>
+                    <td>
+                        {% if sb.antivenom_available %}
+                            <span class="status-badge status-success">Available ({{ sb.antivenom_count }})</span>
+                        {% else %}
+                            <span class="status-badge status-danger">Out of Stock</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ sb.doctor_name }}</td>
+                    <td>{{ sb.rescue_team_lead }}</td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="5" style="text-align: center;">No sub-branches registered.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

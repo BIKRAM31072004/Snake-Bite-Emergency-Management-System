@@ -1,0 +1,80 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>User Emergency Portal - ViperShield</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=2">
+</head>
+<body>
+    <div class="dashboard-wrapper">
+        <div class="header-flex">
+            <div>
+                <h2>User Emergency Portal</h2>
+                <span class="badge-role">User Login</span>
+            </div>
+            <a href="/logout/" class="logout-link">Logout &rarr;</a>
+        </div>
+        
+        <div class="grid-2">
+            <!-- Emergency Report Form -->
+            <div class="card">
+                <h3>Report Snake Bite Emergency</h3>
+                <form method="POST" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <label>Patient Full Name</label>
+                    <input type="text" name="patient_name" placeholder="Enter patient name" required>
+
+                    <label>Contact Phone Number</label>
+                    <input type="text" name="patient_phone" placeholder="Enter phone number" required>
+
+                    <label>Nearest Sub-Branch Medical Unit</label>
+                    <select name="sub_branch_id" required>
+                        <option value="">-- Select Sub-Branch --</option>
+                        {% for sb in sub_branches %}
+                            <option value="{{ sb.id }}">{{ sb.name }} (District: {{ sb.district }})</option>
+                        {% endfor %}
+                    </select>
+
+                    <label><strong>Bite Area / Snake Photo Capture</strong></label>
+                    <div style="margin: 10px 0;">
+                        <button id="start-camera-btn" class="btn-secondary">Open Live Camera</button>
+                    </div>
+                    
+                    <video id="camera-stream" autoplay playsinline style="width: 100%; display: none; border-radius: 6px; margin-bottom: 10px;"></video>
+                    <button id="capture-btn" class="btn" style="display: none; width: 100%; margin-bottom: 10px;">Snap Photo</button>
+                    <canvas id="snapshot-canvas" style="display: none;"></canvas>
+
+                    <input type="file" name="bite_photo" id="bite_photo_input" accept="image/*" required>
+                    <img id="photo-preview" style="max-width: 150px; display: none; border-radius: 6px; margin-top: 10px;" alt="Preview">
+
+                    <button type="submit" class="btn" style="width: 100%; margin-top: 20px;">Send Emergency Alert</button>
+                </form>
+            </div>
+
+            <!-- Active Emergencies & Assigned Rescue Info -->
+            <div>
+                <h3>Your Active Emergency & Rescue Status</h3>
+                {% for em in emergencies %}
+                <div class="card" style="border-left: 4px solid var(--primary);">
+                    <p><strong>Patient:</strong> {{ em.patient_name }}</p>
+                    <p><strong>Sub-Branch:</strong> {{ em.nearest_sub_branch.name }}</p>
+                    <hr style="border: 0; border-top: 1px solid var(--border);">
+                    <p><strong>Assigned Doctor:</strong> {{ em.nearest_sub_branch.doctor_name }} <br><a href="tel:{{ em.nearest_sub_branch.doctor_phone }}">📞 {{ em.nearest_sub_branch.doctor_phone }}</a></p>
+                    <p><strong>Rescue Team Lead:</strong> {{ em.nearest_sub_branch.rescue_team_lead }} <br><a href="tel:{{ em.nearest_sub_branch.rescue_team_phone }}">📞 {{ em.nearest_sub_branch.rescue_team_phone }}</a></p>
+                    <p><strong>Venom Status:</strong> <span class="status-badge status-pending">{{ em.venomous_status }}</span></p>
+                    <p><strong>Recovery Status:</strong> <span class="status-badge status-success">{{ em.recovery_status }}</span></p>
+                    <p style="font-size: 0.8rem; color: var(--text-muted);">Golden Hour Logged: {{ em.created_at }}</p>
+                </div>
+                {% empty %}
+                <div class="card" style="text-align: center; color: var(--text-muted);">
+                    <p>No active emergencies reported.</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    <script src="/static/js/camera.js"></script>
+</body>
+</html>

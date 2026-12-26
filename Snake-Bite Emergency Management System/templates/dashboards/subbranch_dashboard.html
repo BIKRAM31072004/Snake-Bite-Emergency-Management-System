@@ -1,0 +1,67 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sub-Branch Control Panel - ViperShield</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=2">
+</head>
+<body>
+    <div class="dashboard-wrapper">
+        <div class="header-flex">
+            <div>
+                <h2>Sub-Branch Emergency Control Center</h2>
+                <span class="badge-role">Sub-Branch Medical Unit</span>
+            </div>
+            <a href="/logout/" class="logout-link">Logout &rarr;</a>
+        </div>
+
+        <h3>Incoming Patient Emergencies & Golden-Hour Tracking</h3>
+        
+        {% for p in patients %}
+        <div class="card" style="display: flex; gap: 20px; align-items: flex-start;">
+            {% if p.bite_photo %}
+                <div>
+                    <img src="{{ p.bite_photo.url }}" width="180" style="border-radius: 6px; border: 1px solid var(--border);" alt="Bite Photo">
+                </div>
+            {% endif %}
+            
+            <div style="flex-grow: 1;">
+                <p style="margin: 0 0 5px 0;"><strong>Patient Name:</strong> {{ p.patient_name }} (Ph: {{ p.patient_phone }})</p>
+                <p style="margin: 0 0 10px 0; color: var(--primary);"><strong>Golden Hour Timestamp:</strong> {{ p.created_at }}</p>
+                
+                <form method="POST">
+                    {% csrf_token %}
+                    <input type="hidden" name="patient_id" value="{{ p.id }}">
+                    
+                    <div class="grid-2" style="gap: 10px; margin-bottom: 10px;">
+                        <div>
+                            <label style="font-size: 0.85rem;">Antivenom / Venom Status:</label>
+                            <select name="venomous_status">
+                                <option value="Venomous Present" {% if p.venomous_status == 'Venomous Present' %}selected{% endif %}>Venomous Present</option>
+                                <option value="Non-Venomous" {% if p.venomous_status == 'Non-Venomous' %}selected{% endif %}>Non-Venomous</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label style="font-size: 0.85rem;">Patient Recovery Status:</label>
+                            <select name="recovery_status">
+                                <option value="Under Treatment" {% if p.recovery_status == 'Under Treatment' %}selected{% endif %}>Under Treatment</option>
+                                <option value="Recovered" {% if p.recovery_status == 'Recovered' %}selected{% endif %}>Recovered</option>
+                                <option value="Critical" {% if p.recovery_status == 'Critical' %}selected{% endif %}>Critical</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn" style="padding: 8px 16px; font-size: 0.9rem;">Update Medical Status</button>
+                </form>
+            </div>
+        </div>
+        {% empty %}
+        <div class="card" style="text-align: center; color: var(--text-muted);">
+            <p>No patient records available for this sub-branch unit.</p>
+        </div>
+        {% endfor %}
+    </div>
+</body>
+</html>

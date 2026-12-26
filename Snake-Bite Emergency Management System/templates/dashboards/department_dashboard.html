@@ -1,0 +1,35 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Department Command - ViperShield</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=2">
+</head>
+<body>
+    <div class="dashboard-wrapper">
+        <div class="header-flex">
+            <div>
+                <h2>National / Department Command Center</h2>
+                <span class="badge-role">Department Head</span>
+            </div>
+            <a href="/logout/" class="logout-link">Logout &rarr;</a>
+        </div>
+
+        <div class="grid-2" style="margin-bottom: 30px;">
+            <div class="card" style="text-align: center; background: #eff6ff;">
+                <h3 style="color: #1e40af; margin-bottom: 5px;">Total System Emergencies</h3>
+                <p style="font-size: 2.5rem; font-weight: bold; color: #1e3a8a; margin: 0;">{{ total_emergencies }}</p>
+            </div>
+            <div class="card" style="text-align: center; background: #f0fdf4;">
+                <h3 style="color: #166534; margin-bottom: 5px;">Active Sub-Branches</h3>
+                <p style="font-size: 2.5rem; font-weight: bold; color: #14532d; margin: 0;">Online</p>
+            </div>
+        </div>
+
+        <h3>Overall Network Monitoring</h3>
+        <p style="color: var(--text-muted);">All 5 role levels (Department, State, District, Sub-Branch, and User) are fully connected to the MySQL database backend.</p>
+    </div>
+</body>
+</html>
